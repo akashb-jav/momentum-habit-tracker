@@ -11,6 +11,7 @@ function App() {
       <Sidebar page={page} onSelect={setPage} />
 
       <main className="flex-1 p-6 md:p-10">
+        <p className="glow-title mb-6 text-5xl font-extrabold">Momentum</p>
         {page === 'Dashboard' ? (
           <Dashboard />
         ) : (
