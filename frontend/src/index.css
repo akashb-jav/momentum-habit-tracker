@@ -1,1 +1,47 @@
 @import "tailwindcss";
+
+/* Our own colour names. Tailwind turns --color-panel into bg-panel, and so on. */
+@theme {
+  --color-night: #0b0d10;
+  --color-panel: #15181d;
+  --color-line: #2a2f37;
+  --color-forest: #14532d;
+  --color-crimson: #7f1d1d;
+  --color-navy: #1e3a6e;
+
+  --animate-pop: pop 350ms ease-out;
+  --animate-spark: spark 600ms ease-out forwards;
+
+  /* Grows a little too big, then settles. */
+  @keyframes pop {
+    0% { transform: scale(0.4); }
+    60% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+  }
+
+  /* Flies outwards in its own direction and fades. */
+  @keyframes spark {
+    from { transform: rotate(var(--angle)) translateX(8px); opacity: 1; }
+    to { transform: rotate(var(--angle)) translateX(34px); opacity: 0; }
+  }
+}
+
+/* Every button sinks when pressed and springs back. */
+button {
+  cursor: pointer;
+  transition: transform 150ms ease-out, background-color 200ms, border-color 200ms;
+}
+button:active {
+  transform: scale(0.95);
+}
+
+/* Some people turn off motion on their device. Respect that. */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .animate-spark {
+    display: none;
+  }
+}
