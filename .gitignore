@@ -1,0 +1,16 @@
+# Things Git should never save
+
+# Downloaded libraries (can always be reinstalled)
+node_modules/
+.venv/
+
+# Files made automatically
+dist/
+__pycache__/
+
+# Secrets such as passwords and API keys
+.env
+.env.local
+
+# macOS clutter
+.DS_Store
